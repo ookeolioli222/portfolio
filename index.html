@@ -7,61 +7,94 @@
 <link rel="icon" href="icon.svg"><link rel="stylesheet" href="portfolio.css">
 <script src="portfolio.js" defer></script>
 </head>
-<body>
+<body id="top">
+<div class="progress"></div>
+<div class="horizon" aria-hidden="true"><div class="sky"></div><div class="stars"></div><div class="meteor"></div></div>
 <header><a href="#top" class="signature"><img src="icon.svg" alt="">Oliwier</a>
-<nav><a href="#work" data-pl="Projekty">Projects</a><a href="https://github.com/ookeolioli222">GitHub ↗</a>
+<nav><button id="motion" aria-label="Pause animation" title="Pause animation">Ⅱ</button><a href="#work" data-pl="Projekty">Projects</a><a href="https://github.com/ookeolioli222">GitHub ↗</a>
 <div class="language"><button aria-pressed="true" lang="en">EN</button><button aria-pressed="false" lang="pl">PL</button></div></nav></header>
-<main id="top">
+<main>
 <section class="hero">
 <div class="intro">
-<div class="kicker"><i></i><span data-pl="Portfolio programisty">Developer portfolio</span></div>
+<div class="kicker"><i></i><span data-pl="Niezależny programista">Independent developer</span></div>
 <h1>Oliwier<span>.</span></h1>
 <p data-pl="Projektuję pulpity dla Linuksa, tworzę własny język programowania i buduję narzędzia do nauki bezpieczeństwa aplikacji.">I design Linux desktops, build my own programming language and create tools for learning web security.</p>
-<a class="cta" href="#work"><span data-pl="Zobacz projekty">Explore projects</span><span>↓</span></a>
+<div class="actions"><a class="cta" href="#work"><span data-pl="Zobacz projekty">Explore projects</span><span>↓</span></a><button class="watch" data-film><span>▶</span><strong data-pl="Zobacz Grań">Play Grań demo</strong></button></div>
 </div>
-<figure aria-hidden="true">
-<svg viewBox="0 0 620 440">
-<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 5V0H5" fill="none" stroke="#7383c1" stroke-width="1"/></pattern></defs>
-<rect width="620" height="440" fill="url(#grid)"/>
-<circle cx="395" cy="170" r="136" fill="#2244fb"/>
-<g id="terrain"></g>
-<path d="M12 32V12H32 M588 12H608V32 M12 408V428H32 M588 428H608V408" stroke="#141833" fill="none"/>
-</svg>
+<figure class="portrait" aria-hidden="true">
+<div class="orbit"><i></i></div><div class="orbit second"><i></i></div>
+<div class="photo"><svg viewBox="0 0 400 400"><defs><linearGradient id="tint" x2="1" y2="1"><stop stop-color="#f8ffff"/><stop offset=".36" stop-color="#8efadf"/><stop offset=".68" stop-color="#7295ff"/><stop offset="1" stop-color="#ffb5c3"/></linearGradient></defs><g id="monogram"></g><circle cx="200" cy="200" r="13" fill="#9bf1e2"/></svg></div>
 </figure>
 </section>
+<div class="strip"><span>KDE Plasma</span><b>✳</b><span>Python</span><b>✳</b><span>Linux</span><b>✳</b><span>QML</span><b>✳</b><span>x86-64</span><b>✳</b><span>Shell</span></div>
 <section id="work">
-<div class="heading"><h2 data-pl="Moje projekty">Selected projects</h2><span>01 — 05</span></div>
+<div class="heading"><h2 data-pl="Moje projekty">Selected projects</h2><div class="filters"><button data-filter="all" aria-pressed="true" data-pl="Wszystkie">All</button><button data-filter="linux">Linux</button><button data-filter="systems" data-pl="Języki">Languages</button><button data-filter="web">Web</button></div></div>
 <div class="projects">
-<article class="feature">
-<a href="../gran-desktop/" class="art mountain" aria-label="Grań Desktop"><img src="night.webp" alt=""><b>Grań.</b></a>
+<article class="feature" data-type="linux">
+<div class="mountain"><button class="art" data-film aria-label="Grań Desktop"><img loading="lazy" src="media/Desktop.jpg" alt="Grań Desktop"><video muted playsinline preload="none"></video><b>▶</b></button>
+<div class="thumbs"><button data-pic="Desktop.jpg" aria-pressed="true">Desktop</button><button data-pic="Tatry.jpg">Tatry</button><button data-pic="drive.webp">Drive</button></div></div>
 <div class="body">
 <small>01 / KDE Plasma · QML · Python</small>
 <h3>Grań Desktop</h3>
 <p data-pl="Pulpit KDE na Debianie z sześcioma animowanymi tapetami i ośmioma widżetami. Tryb skupienia przyciemnia tło i przenosi minutnik na środek.">A KDE desktop for Debian with six animated wallpapers and eight widgets. Focus mode dims the scenery and brings a timer to the center of the screen.</p>
 <div class="links"><a id="gran" href="../gran-desktop/" data-pl="Otwórz stronę ↗">Visit site ↗</a><a href="https://github.com/ookeolioli222/gran-desktop">GitHub ↗</a></div>
 </div></article>
-<article>
-<a class="art code" href="https://github.com/ookeolioli222/OLI-a-low-level-programming-language-of-my-own-design." aria-label="Oli--"><b>Oli<span>--</span></b></a>
+<article data-type="systems">
+<a class="art code" href="https://github.com/ookeolioli222/OLI-a-low-level-programming-language-of-my-own-design." aria-label="Oli--"><div class="terminal"><div><i></i><i></i><i></i>hello.oli</div><pre><em>module</em> hello
+<em>import</em> std.os
+
+<em>proc</em> start -> s32
+    entry
+    permit os.syscall
+    msg := <u>"Hello Oli--\n"</u>
+    os.syscall(os.WRITE, 1, msg.addr, msg.len)
+    ret 0
+<em>end</em></pre><output>› Hello Oli--<b></b></output></div></a>
 <div class="body"><small>02 / x86-64 · ELF64</small><h3>Oli--</h3>
 <p data-pl="Język niskiego poziomu z własnym modelem pamięci i kompilatorem. Projekt obejmuje składnię, kodowanie instrukcji x86-64 i zapis plików ELF64.">A low-level programming language with its own memory model and compiler. The project spans syntax, x86-64 instruction encoding and ELF64 output.</p>
 <div class="links"><a href="https://github.com/ookeolioli222/OLI-a-low-level-programming-language-of-my-own-design.">GitHub ↗</a></div></div></article>
-<article>
-<a class="art breach" href="https://breachloom.com/" aria-label="Breachloom"><svg viewBox="0 0 340 164" aria-hidden="true"><g id="loops"></g></svg></a>
+<article data-type="web">
+<a class="art breach" href="https://breachloom.com/" aria-label="Breachloom"><svg viewBox="0 0 400 240" aria-hidden="true"><defs><linearGradient id="glass" x2="0.8" y2="1"><stop stop-color="#b8ffd8"/><stop offset="1" stop-color="#20b886"/></linearGradient></defs>
+<g id="loops"></g><g class="float">
+<path d="M200 46 259 71v45q0 54-59 81-59-27-59-81V71Z" fill="#06291f" stroke="url(#glass)" stroke-width="3"/>
+<path d="M200 57 249 78v38q0 47-49 70-49-23-49-70V78Z" fill="url(#glass)"/>
+<path d="M200 57v129q49-23 49-70V78Z" fill="#052f31" opacity=".23"/>
+<path d="M185 116v-9a15 15 0 0130 0v9" fill="none" stroke="#0a382c" stroke-width="6"/><rect x="176" y="112" width="48" height="34" rx="8" fill="#0a382c"/><circle cx="200" cy="127" r="5" fill="#aeffdf"/><path stroke="#aeffdf" stroke-width="4" d="M200 127v10"/></g></svg></a>
 <div class="body"><small>03 / Web · API</small><h3>Breachloom</h3>
 <p data-pl="Ćwiczenia w przeglądarce do nauki bezpieczeństwa aplikacji i API. W fikcyjnych scenariuszach można prześledzić problem i sprawdzić poprawkę.">Browser-based training for web and API security. Fictional scenarios let learners follow a problem through to its code fix.</p>
 <div class="links"><a href="https://breachloom.com/" data-pl="Otwórz stronę ↗">Visit site ↗</a><a href="https://github.com/ookeolioli222/breachloom">GitHub ↗</a></div></div></article>
-<article>
-<a class="art arch" href="https://github.com/ookeolioli222/arch-gaming-setup" aria-label="Arch Gaming Setup"><svg viewBox="0 0 340 164" aria-hidden="true"><path d="M75 143 154 18l80 125h-34L154 70l-46 73Z" fill="#c6fffb"/><path d="m188 18 80 125h-20L178 34Z" fill="#54e3ff"/><circle cx="154" cy="126" r="16" fill="#59f6ed"/></svg></a>
+<article data-type="linux">
+<a class="art arch" href="https://github.com/ookeolioli222/arch-gaming-setup" aria-label="Arch Gaming Setup"><svg viewBox="0 0 400 240" aria-hidden="true">
+<defs><linearGradient id="pad" x2=".35" y2="1"><stop stop-color="#f0faff"/><stop offset=".58" stop-color="#bbc7ee"/><stop offset="1" stop-color="#6883cb"/></linearGradient>
+<radialGradient id="joy"><stop stop-color="#364975"/><stop offset=".73" stop-color="#172039"/><stop offset=".8" stop-color="#51638e"/><stop offset="1" stop-color="#131a36"/></radialGradient>
+<path id="controller" d="M134 56C92 45 80 114 75 173Q74 207 98 202C127 197 132 147 165 147H235C268 147 273 197 302 202Q326 207 325 173C320 114 308 45 266 56Q200 67 134 56Z"/></defs>
+<g transform="rotate(-12 200 120)"><g class="float">
+<rect x="106" y="47" width="43" height="20" rx="8" fill="#122442"/><rect x="251" y="47" width="43" height="20" rx="8" fill="#122442"/>
+<use href="#controller" fill="#172250" y="9"/><use href="#controller" fill="url(#pad)" stroke="#d7f0ff" stroke-width="2"/>
+<path d="M150 59 174 99h52l24-40Q200 66 150 59" fill="#132042"/><path d="m190 89 10-19 10 19-10-6Z" fill="#59deff"/>
+<circle cx="166" cy="137" r="23" fill="url(#joy)"/><circle cx="234" cy="137" r="23" fill="url(#joy)"/>
+<path d="M119 77h13v14h14v13h-14v14h-13v-14h-14V91h14Z" fill="#172448"/>
+<g stroke="#192447" stroke-width="4"><circle cx="274" cy="80" r="8" fill="#f3c470"/><circle cx="256" cy="98" r="8" fill="#7ef5ff"/><circle cx="292" cy="98" r="8" fill="#fb759c"/><circle cx="274" cy="116" r="8" fill="#8efad0"/></g>
+</g></g></svg></a>
 <div class="body"><small>04 / Arch Linux · Shell</small><h3>Arch Gaming Setup</h3>
 <p data-pl="Skrypty do przygotowania Arch Linuksa do grania. Zestaw łączy Steam, Wine, Proton-GE i Lutris z MangoHud i GameMode.">Scripts for setting up gaming on Arch Linux. The toolkit brings together Steam, Wine, Proton-GE and Lutris with MangoHud and GameMode.</p>
 <div class="links"><a href="https://github.com/ookeolioli222/arch-gaming-setup">GitHub ↗</a></div></div></article>
-<article>
-<a class="art mochi" href="https://ookeolioli222.github.io/" aria-label="Mochi World"><svg viewBox="0 0 340 164" aria-hidden="true"><ellipse cx="170" cy="134" rx="90" ry="10" fill="#db91a9"/><path d="M83 106Q92 23 170 23T257 106C258 145 82 145 83 106" fill="#fff6e8"/><g fill="#402641"><circle cx="139" cy="82" r="5"/><circle cx="201" cy="82" r="5"/></g><path d="M157 92Q170 108 183 92" fill="none" stroke="#402641" stroke-width="4" stroke-linecap="round"/><g fill="#ffa4a6"><ellipse cx="119" cy="96" rx="11" ry="6"/><ellipse cx="221" cy="96" rx="11" ry="6"/></g></svg></a>
+<article data-type="web">
+<a class="art mochi" href="https://ookeolioli222.github.io/" aria-label="Mochi World"><svg viewBox="0 0 400 240" aria-hidden="true">
+<defs><radialGradient id="cream" cx=".35" cy=".2" r=".83"><stop stop-color="white"/><stop offset=".62" stop-color="#fff5ec"/><stop offset="1" stop-color="#f9b9ba"/></radialGradient></defs>
+<ellipse cx="200" cy="197" rx="105" ry="15" fill="#bc6087" opacity=".45"/>
+<g class="float"><path d="M98 150Q112 55 200 55T302 150C306 213 94 213 98 150" fill="url(#cream)"/>
+<path d="M111 138C104 6 296 6 289 138" stroke="#634599" stroke-width="14" fill="none"/>
+<g fill="#855de9" stroke="#503c85" stroke-width="5"><rect x="90" y="102" width="33" height="63" rx="16"/><rect x="277" y="102" width="33" height="63" rx="16"/></g>
+<g class="blink" fill="#462840"><ellipse cx="161" cy="119" rx="6" ry="9"/><ellipse cx="239" cy="119" rx="6" ry="9"/></g><path d="M184 131Q200 150 216 131" stroke-linecap="round" fill="none" stroke="#462840" stroke-width="5"/>
+<g fill="#ffaaaa"><ellipse cx="144" cy="138" rx="13" ry="7"/><ellipse cx="256" cy="138" rx="13" ry="7"/></g></g>
+<g class="notes" font-size="35" fill="#fff"><text x="54" y="90">♫</text><text x="316" y="68">♪</text></g></svg></a>
 <div class="body"><small>05 / Web · HTML</small><h3>Mochi World</h3>
 <p data-pl="Strona wsparcia Mochi World z informacjami dla użytkowników i polityką prywatności aplikacji.">A support site for Mochi World with help for users and the app’s privacy policy.</p>
 <div class="links"><a href="https://ookeolioli222.github.io/" data-pl="Wsparcie ↗">Support ↗</a><a href="https://github.com/ookeolioli222/ookeolioli222.github.io">GitHub ↗</a></div></div></article>
 </div>
 </section>
 </main>
-<footer><span data-pl="Autor — Oliwier">Made by Oliwier</span><a href="https://github.com/ookeolioli222">@ookeolioli222 ↗</a><a href="#" data-pl="Do góry ↑">Back to top ↑</a></footer>
+<dialog aria-label="Grań Desktop"><button class="close" aria-label="Close">×</button><video controls playsinline preload="none"></video><div class="caption"><span data-pl="Nagranie pulpitu z przykładowymi danymi">Desktop recording with sample labels</span> · <a href="../gran-desktop/" data-pl="Więcej nagrań ↗">More demos ↗</a></div></dialog>
+<footer><span data-pl="Autor — Oliwier">Made by Oliwier</span><a href="https://github.com/ookeolioli222">@ookeolioli222 ↗</a><a href="#" data-pl="Do góry ↑">Back to top ↑</a><a href="https://github.com/ookeolioli222/gran-desktop/blob/main/CREDITS.md" data-pl="Autorzy grafik">Visual credits</a></footer>
 </body></html>
