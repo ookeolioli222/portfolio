@@ -59,8 +59,10 @@ p{color:var(--muted);text-wrap:pretty}
 .orbit i{position:absolute;top:50%;left:-5px}
 .orbit.second{inset:-6%;border:1px dashed #cceeff42;animation:spin 65s linear infinite reverse}
 .second i{left:auto;right:-4px;background:white;width:7px;height:7px}
+.photo{inset:4%;overflow:hidden;background:#172038;box-shadow:0 0 0 2px #adf9ef99,0 0 32px #92e4ff29,0 28px 68px #02041673}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.photo:after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse 52% 66% at 50% 43%,transparent 49%,#0d16323b 72%,#061125c7 100%),linear-gradient(transparent 74%,#0c19395c)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.photo{inset:5%;background:url(night.webp) 88% center/cover;border:1px solid #cff2ff70;box-shadow:0 30px 80px #02041673}
 .strip{padding:27px 0;gap:18px;border-block:1px solid var(--line);color:#e0e9fa;font-size:clamp(15px,1.55vw,24px);letter-spacing:-.03em;font-weight:700}
 .strip b{color:var(--accent);font-size:16px;animation:spin 18s linear infinite}
 .heading{padding:90px 0 42px;gap:22px;flex-wrap:wrap}
@@ -129,9 +131,6 @@ nav>a:first-of-type,.strip>*:nth-child(n+8){display:none}.signature{font-size:18
 }
 @media(max-width:380px){nav>a{display:none}.actions{flex-wrap:wrap}.filters button{padding:7px}.strip{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important;animation:none!important}article.wait{opacity:1}}
-.photo{background:radial-gradient(circle at 34% 26%,#23466f,#0a1a39 49%,#041022 83%);overflow:hidden}
-.photo svg{width:100%;height:100%}
-.photo g{transform-origin:50% 50%;animation:spin 50s linear infinite}
 .terminal{top:auto;font-size:clamp(9px,.91vw,14px)}
 .terminal pre{padding:.68em 1.4em}
 output{padding-bottom:.8em}
@@ -140,3 +139,6 @@ output{padding-bottom:.8em}
 @media(max-width:500px){.terminal{font-size:2.08vw}}
 @media(max-width:380px){.terminal{font-size:2vw}}
 @media(prefers-reduced-motion:reduce){.portrait{transform:none}}
+.photo{background:radial-gradient(ellipse at 48% 64%,#ffc492 0%,#82645f 38%,#253754 69%,#0a1c37 95%)}
+.cutout{width:100%;height:100%;filter:drop-shadow(0 0 11px #ffd9a751)}
+.cutout img{clip-path:url(#hood)}

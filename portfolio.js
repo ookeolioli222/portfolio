@@ -97,9 +97,3 @@ const bar=$('.progress');
 function progress(){bar.style.transform='scaleX('+scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+')'}
 addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);
 progress();
-const mark=$('#monogram');
-if(mark) for(let n=0;n<63;n++){
- const ring=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
- for(const [key,value] of Object.entries({cx:200+Math.cos(n*.1)*23,cy:200+Math.sin(n*.1)*21,rx:75+15*Math.cos(n*.1),ry:145+10*Math.sin(n*.1),fill:'none',stroke:'url(#tint)','stroke-width':1.32,opacity:.88,transform:'rotate('+(28+Math.sin(n*.1)*30)+' 200 200)'}))ring.setAttribute(key,value);
- mark.append(ring);
-}
